@@ -1,15 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TaskInput from "./components/TaskInput";
 import TaskList from "./components/TaskList";
 import Filter from "./components/Filter";
 
 
+
 function App() {
   // État des tâches
-  const [tasks, setTasks] = useState([
-    { id: 1, title: "Apprendre React", completed: false },
-    { id: 2, title: "Faire le projet", completed: true }
-  ]);
+  const [tasks, setTasks] = useState(() => {
+  const savedTasks = localStorage.getItem("tasks");
+  return savedTasks ? JSON.parse(savedTasks) : [];
+  });
 
   const [filter, setFilter] = useState("all");
 
@@ -42,6 +43,10 @@ function App() {
     if (filter === "pending") return !task.completed;
     return true;
   });
+
+  useEffect(() => {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   return (
     <div>
