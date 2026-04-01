@@ -1,23 +1,63 @@
+import { useState } from "react";
 import TaskInput from "./components/TaskInput";
 import TaskList from "./components/TaskList";
 import Filter from "./components/Filter";
 
 
-const tasks = [
-  { id: 1, title: "Apprendre React", completed: false },
-  { id: 2, title: "Faire le projet", completed: true }
-];
-
-
 function App() {
+  // État des tâches
+  const [tasks, setTasks] = useState([
+    { id: 1, title: "Apprendre React", completed: false },
+    { id: 2, title: "Faire le projet", completed: true }
+  ]);
+
+  // Ajouter une tâche
+  const addTask = (title) => {
+    const newTask = {
+      id: Date.now(), 
+      title,
+      completed: false
+    };
+    setTasks([newTask, ...tasks]);
+  };
+
+  // Supprimer une tâche
+  const deleteTask = (id) => {
+    setTasks(tasks.filter(task => task.id !== id));
+  };
+
+  // Marquer comme terminée / inverser
+  const toggleTask = (id) => {
+    setTasks(
+      tasks.map(task =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
+  };
+
+  const filteredTasks = tasks.filter(task => {
+    if (filter === "completed") return task.completed;
+    if (filter === "pending") return !task.completed;
+    return true;
+  });
+
   return (
     <div>
       <h1>Productivity Dashboard</h1>
-      {/* On passe les tasks à TaskList */}
-      <TaskList tasks={tasks} />
+
+      {/* 🔹 Input */}
+      <TaskInput addTask={addTask} />
+
+      {/* 🔹 👉 ICI tu ajoutes le composant Filter */}
+      <Filter setFilter={setFilter} />
+
+      {/* 🔹 👉 Utilise filteredTasks */}
+      <TaskList
+        tasks={filteredTasks}
+        deleteTask={deleteTask}
+        toggleTask={toggleTask}
+      />
     </div>
   );
 }
-
-
 export default App;
