@@ -52,13 +52,14 @@ function App() {
     <div>
       <h1>Productivity Dashboard</h1>
 
-      {/* 🔹 Input */}
       <TaskInput addTask={addTask} />
 
-      {/* 🔹 👉 ICI tu ajoutes le composant Filter */}
       <Filter setFilter={setFilter} />
 
-      {/* 🔹 👉 Utilise filteredTasks */}
+      <p>
+      {tasks.filter(task => task.completed).length} / {tasks.length} tâches complétées
+      </p>
+
       <TaskList
         tasks={filteredTasks}
         deleteTask={deleteTask}
