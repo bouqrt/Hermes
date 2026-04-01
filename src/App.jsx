@@ -11,6 +11,8 @@ function App() {
     { id: 2, title: "Faire le projet", completed: true }
   ]);
 
+  const [filter, setFilter] = useState("all");
+
   // Ajouter une tâche
   const addTask = (title) => {
     const newTask = {
