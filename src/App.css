@@ -1,0 +1,141 @@
+/* 1. Reset et Font */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&display=swap');
+
+* {
+  box-sizing: border-box; /* Pour que rien ne dépasse */
+}
+
+body {
+  margin: 0;
+  background-color: #FEF9F9;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+/* 2. Le Conteneur Blanc */
+.App {
+  background: white;
+  width: 90%;
+  max-width: 450px;
+  padding: 40px 30px;
+  border-radius: 40px;
+  box-shadow: 0 20px 60px rgba(255, 182, 193, 0.25);
+  text-align: center; /* Centre le texte par défaut */
+}
+
+/* 3. Titre */
+h1 {
+  font-size: 1.6rem;
+  color: #333;
+  margin-bottom: 30px;
+  border-left: 6px solid #FFB6C1;
+  padding-left: 15px;
+  text-align: left;
+}
+
+/* 4. Champs de saisie (TaskInput) */
+input[type="text"] {
+  width: 100%;
+  padding: 15px;
+  border-radius: 20px;
+  border: 1px solid #F0F0F0;
+  background: #FAFAFA;
+  margin-bottom: 10px;
+  outline: none;
+  font-family: inherit;
+}
+
+/* 5. TOUS les boutons Ajouter (Submit) */
+button[type="submit"], .add-task {
+  width: 100%;
+  padding: 15px;
+  border-radius: 20px;
+  border: none;
+  background: linear-gradient(135deg, #FFB6C1, #FF8DA1);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: transform 0.2s;
+}
+
+/* 6. Les Boutons de Filtres (All, Completed, Pending) */
+/* On force l'alignement horizontal peu importe le composant */
+.App > div:nth-of-type(2), 
+.filter-container, 
+div:has(> button.filter-btn) { 
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+button { /* Style général pour les boutons de filtres */
+  flex: 1;
+  padding: 10px 5px;
+  border-radius: 12px;
+  border: 1px solid #FFE4E1;
+  background: white;
+  color: #FF8DA1;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #FFF5F6;
+}
+
+/* 7. Compteur de tâches */
+p {
+  color: #A0A0A0;
+  font-size: 0.9rem;
+  margin: 20px 0;
+}
+
+/* 8. LA LISTE (TaskList) */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #FFF;
+  border: 1px solid #F8F8F8;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+  text-align: left;
+}
+
+/* Style du texte barré */
+.completed, li span[style*="line-through"] {
+  text-decoration: line-through !important;
+  color: #D0D0D0 !important;
+  opacity: 0.7;
+}
+
+/* 9. Bouton Supprimer à l'intérieur du LI */
+li button {
+  flex: none; /* Empêche le bouton de prendre toute la place */
+  width: auto;
+  padding: 6px 12px;
+  background: #FFF0F0;
+  color: #FF8DA1;
+  border: none;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+li button:hover {
+  background: #FF8DA1;
+  color: white;
+}
